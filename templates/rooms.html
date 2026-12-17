@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Available Rooms</h2>
+<div class="grid">
+    {% for room in rooms %}
+    <div class="card">
+        <h3>{{ room.name }}</h3>
+        <p>{{ room.description }}</p>
+        <p class="price">${{ "%.2f"|format(room.price_per_night) }} / night</p>
+        <a class="btn" href="{{ url_for('book_room', room_id=room.id) }}">Book Now</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Book {{ room.name }}</h2>
+<form method="post" class="form">
+    <label>Check-in <input type="date" name="check_in" required></label>
+    <label>Check-out <input type="date" name="check_out" required></label>
+    <label>Guests <input type="number" name="guests" min="1" max="{{ room.capacity }}" value="1" required></label>
+    <button class="btn" type="submit">Proceed to Payment</button>
+</form>
+{% endblock %}

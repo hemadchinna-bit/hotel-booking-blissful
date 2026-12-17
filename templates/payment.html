@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Payment for {{ room.name }}</h2>
+<p>Total Due: <strong>${{ "%.2f"|format(booking.total_price) }}</strong></p>
+<form method="post" class="form">
+    <label>Method
+        <select name="method">
+            <option value="card">Credit / Debit Card</option>
+            <option value="upi">UPI / Instant Pay</option>
+            <option value="bank">Bank Transfer</option>
+        </select>
+    </label>
+    <button class="btn" type="submit">Confirm & Pay</button>
+</form>
+{% endblock %}

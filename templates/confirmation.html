@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Booking Confirmed!</h2>
+    <p>Booking ID: #{{ booking.id }}</p>
+    <p>Room: {{ room.name }}</p>
+    <p>Dates: {{ booking.check_in }} to {{ booking.check_out }}</p>
+    <p>Total Paid: ${{ "%.2f"|format(booking.total_price) }}</p>
+    <a class="btn" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+</div>
+{% endblock %}

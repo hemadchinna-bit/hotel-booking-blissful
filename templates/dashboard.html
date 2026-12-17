@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Bookings</h2>
+<table>
+    <tr><th>ID</th><th>Room ID</th><th>Check-in</th><th>Check-out</th><th>Total</th><th>Status</th></tr>
+    {% for b in bookings %}
+    <tr>
+        <td>#{{ b.id }}</td>
+        <td>{{ b.room_id }}</td>
+        <td>{{ b.check_in }}</td>
+        <td>{{ b.check_out }}</td>
+        <td>${{ "%.2f"|format(b.total_price) }}</td>
+        <td>{{ b.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

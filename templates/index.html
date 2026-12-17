@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h1>Welcome to Blissful Abodes</h1>
+    <p>Curated stays powered by Amazon DynamoDB.</p>
+    <a class="btn" href="{{ url_for('rooms') }}">Explore Rooms</a>
+</section>
+<div class="grid">
+    {% for room in rooms %}
+    <div class="card">
+        <h3>{{ room.name }}</h3>
+        <p>{{ room.category }} • Up to {{ room.capacity }} guests</p>
+        <p class="price">${{ "%.2f"|format(room.price_per_night) }} / night</p>
+        <a class="btn" href="{{ url_for('room_detail', room_id=room.id) }}">View Room</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
